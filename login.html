@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    @font-face {
+      font-family: 'Catchy Mager';
+      src: url('CatchyMager-Regular.ttf') format('truetype');
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      }
+
+    .botoes button {
+      width: 48%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #c2b19d;
+      font-family: serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: 'Catchy Mager';
+       font-weight: normal;
+    }
+
+    .logo img {
+      width: 150px;
+      margin-bottom: 20px;
+    }
+
+    .login-box {
+      background-color: #c2b19d;
+      border: 2px solid #000;
+      border-radius: 25px;
+      padding: 40px;
+      width: 500px;
+      box-sizing: border-box;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 32px;
+       font-weight: normal;
+    }
+
+    label {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #000;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 30px;
+      border: 2px solid #000;
+      background-color: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    #alerta {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  color: black;
+  padding: 15px 25px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  display: none;
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+}
+
+#alerta button { 
+  width: 14%;
+  margin-left: 15px;
+  background: #008CBA;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <img src="mídias/logo2.png" alt="Logo">
+  </div>
+
+  <div class="login-box">
+    <h2>LOGAR</h2>
+    <form action="login.php" method="post">
+      <label for="matricula">MATRICULA</label>
+      <input type="text" id="matricula" name="matricula" required>
+
+      <label for="senha">SENHA</label>
+      <input type="password" id="senha" name="senha" required>
+
+      <div class="botoes">
+    <button type="submit" id="bt02">ENVIAR</button>
+    <button type="button" id="bt01" onclick="window.location.href='cadastrar.html'">CADASTRAR</button>
+    </div>
+
+    </form>
+  </div>
+
+  <div id="alerta">
+  <span id="mensagem"></span>
+  <button onclick="fecharAlerta()" style="margin-left:15px; background:#008CBA; border:none; color:#fff; padding:5px 10px; border-radius:3px; cursor:pointer;">OK</button>
+</div>
+
+<script>
+function mostrarAlerta(msg) {
+  document.getElementById('mensagem').textContent = msg;
+  document.getElementById('alerta').style.display = 'block';
+}
+
+function fecharAlerta() {
+  document.getElementById('alerta').style.display = 'none';
+}
+
+window.onload = function() {
+  const url = new URL(window.location.href);
+  const erro = url.searchParams.get('erro');
+
+  if (erro === 'login') {
+    mostrarAlerta('Matrícula ou senha incorretos.');
+  } else if (erro === '1') {
+    mostrarAlerta('Erro no servidor. Tente novamente.');
+  }
+}
+</script>
+
+
+</body>
+</html>

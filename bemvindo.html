@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bem-vindo</title>
+  <style>
+    @font-face {
+      font-family: 'Catchy Mager';
+      src: url('CatchyMager-Regular.ttf') format('truetype');
+    }
+
+    body {
+      margin: 0;
+      background-color: #c2b19d;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .logo img {
+      max-width: 200px;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    .titulo {
+      font-family: 'Catchy Mager', cursive;
+      font-size: 48px;
+      margin-bottom: 30px;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .botoes a {
+      padding: 12px 30px;
+      border: 2px solid #000;
+      border-radius: 40px;
+      text-decoration: none;
+      color: #000;
+      transition: 0.3s;
+    }
+
+    .botoes a:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .subtexto {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .redes {
+      margin-top: 40px;
+    }
+
+    .redes a {
+      margin: 0 10px;
+      display: inline-block;
+    }
+
+    .redes img {
+      width: 30px;
+      height: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .titulo {
+        font-size: 32px;
+      }
+
+      .botoes a {
+        padding: 10px 25px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <img src="mídias/logo2.png" alt="Logo">
+  </div>
+
+  <div class="titulo">Seja bem vindo!</div>
+
+  <div class="botoes">
+    <a href="cadastrar.html">CADASTRAR</a>
+    <a href="login.html">LOGAR</a>
+  </div>
+
+  <div class="subtexto">Compartilhe seus livros didáticos usados!</div>
+
+  <div class="redes">
+    <a href="#"><img src="mídias/facebook.png" alt="Facebook"></a>
+    <a href="#"><img src="mídias/instagram.png" alt="Instagram"></a>
+    <a href="#"><img src="mídias/youtube.png" alt="YouTube"></a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<?php
+session_start();
+if (!isset($_SESSION['matricula'])) {
+    echo json_encode(['erro' => 'Nao autorizado']);
+    exit;
+}
+
+if (!isset($_GET['id'])) {
+    echo json_encode(['erro' => 'ID nao fornecido']);
+    exit;
+}
+
+$id = (int)$_GET['id'];
+$matricula = $_SESSION['matricula'];
+
+$conn = new mysqli("localhost", "root", "", "books");
+if ($conn->connect_error) {
+    echo json_encode(['erro' => 'Erro na conexao']);
+    exit;
+}
+
+$sql = "SELECT * FROM livros WHERE id = ? AND matricula = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("is", $id, $matricula);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($livro = $result->fetch_assoc()) {
+    echo json_encode($livro);
+} else {
+    echo json_encode(['erro' => 'Livro nao encontrado ou acesso negado']);
+}
+?>

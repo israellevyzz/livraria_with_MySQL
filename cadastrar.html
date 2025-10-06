@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar</title>
+  <style>
+    @font-face {
+      font-family: 'Catchy Mager';
+      src: url('CatchyMager-Regular.ttf') format('truetype');
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      }
+
+    .botoes button {
+      width: 48%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #c2b19d;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Catchy Mager';
+    }
+
+    .logo {
+      margin-top: 30px;
+    }
+
+    .logo img {
+      max-width: 150px;
+      height: auto;
+    }
+
+    .form-box {
+      background-color: #c2b19d;
+      border: 2px solid #000;
+      border-radius: 25px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 90%;
+      margin-top: 20px;
+      box-sizing: border-box;
+    }
+
+    .form-box h2 {
+      font-family: 'Catchy Mager';
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+       font-weight: normal;
+    }
+
+    label {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 18px;
+      border: 2px solid #000;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border: 2px solid purple;
+    }
+
+    button {
+      width: 50%;
+      padding: 12px 18px;
+      background-color: transparent;
+      border: 2px solid #000;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    @media (max-width: 500px) {
+      .form-box h2 {
+        font-size: 26px;
+      }
+
+      input, button {
+        font-size: 14px;
+      }
+
+
+    }
+
+    #alerta {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  color: black;
+  padding: 15px 25px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  display: none;
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+}
+
+#alerta button { 
+  width: 14%;
+  margin-left: 15px;
+  background: #008CBA;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <img src="mídias/logo2.png" alt="Logo">
+  </div>
+
+  <div class="form-box">
+    <h2>CADASTRAR</h2>
+    <form action="salvar.php" method="post">
+  <label for="nome">NOME</label>
+  <input type="text" id="nome" name="nome" required>
+
+  <label for="matricula">MATRICULA</label>
+  <input type="text" id="matricula" name="matricula" required>
+
+  <label for="senha">SENHA</label>
+  <input type="password" id="senha" name="senha" required>
+
+    <div class="botoes">
+    <button type="submit" id="bt02">ENVIAR</button>
+    <button type="button" id="bt01" onclick="window.location.href='login.html'">LOGAR</button>
+    </div>
+
+</form>
+
+  </div>
+
+  <div id="alerta">
+  <span id="mensagem"></span>
+  <button onclick="fecharAlerta()" style="margin-left:15px; background:#008CBA; border:none; color:#fff; padding:5px 10px; border-radius:3px; cursor:pointer;">OK</button>
+</div>
+
+<script>
+function mostrarAlerta(msg) {
+  document.getElementById('mensagem').textContent = msg;
+  document.getElementById('alerta').style.display = 'block';
+}
+
+function fecharAlerta() {
+  document.getElementById('alerta').style.display = 'none';
+}
+
+window.onload = function() {
+  const url = new URL(window.location.href);
+  const sucesso = url.searchParams.get('sucesso');
+  const erro = url.searchParams.get('erro');
+
+  if (sucesso === '1') {
+    mostrarAlerta('Cadastrado com sucesso!');
+  } else if (erro === 'matricula') {
+    mostrarAlerta('Essa matricula ja foi cadastrada.');
+  } else if (erro === '1') {
+    mostrarAlerta('Erro ao cadastrar. Tente novamente.');
+  }
+}
+</script>
+
+</body>
+</html>
